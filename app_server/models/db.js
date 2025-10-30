@@ -11,12 +11,11 @@ console.log(`Mongoose connection error: ${err}`);
 mongoose.connection.on('disconnected', () => {
 console.log('Mongoose disconnected');
 });
-const gracefulShutdown = (msg, callback) => {
-mongoose.connection.close( () => {
-console.log(`Mongoose disconnected through ${msg}`);
-callback();
-});
+const gracefulShutdown = async (msg) => {
+  await mongoose.connection.close();
+  console.log(`Mongoose disconnected through ${msg}`);
 };
+
 // For nodemon restarts
 process.once('SIGUSR2', () => {
 gracefulShutdown('nodemon restart', () => {
